@@ -8,10 +8,20 @@
   gap: 24px;
 }
 
-.pellegrino {
-  width: auto;
-  display: block;
+.ronda-mark {
+  width: 160px;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 auto;
+  background: #000;
+  color: #fed700;
+  border-bottom: 8px solid #ff0000;
+  border-right: 8px solid #fed700;
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
 }
 
 .titolo-box {
@@ -31,4 +41,9 @@
    .iscritti-title {font-size: 80px}
    .iscritti-subtitle {font-size: 36px}
    .iscritti-paragraph {font-size: 19px;}
+   .ronda-mark {
+     width: 104px;
+     min-height: 104px;
+     font-size: 42px;
+   }
 }

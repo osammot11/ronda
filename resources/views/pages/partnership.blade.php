@@ -4,13 +4,13 @@
     <main>
         <section>
             <h1>Partner</h1>
-            <p class="top-margin-large">Questa pagina è pronta per ospitare sponsor, associazioni, realtà locali e collaborazioni dell’edizione Sgranar per Colli 2026.</p>
+            <p class="top-margin-large">Questa pagina è pronta per ospitare sponsor, associazioni, istituzioni e collaborazioni dell’edizione Ronda Ghibellina 2026.</p>
         </section>
 
         <section class="grid-3">
             <div class="card">
                 <h2>Istituzioni</h2>
-                <p class="top-margin-large">Spazio per enti patrocinanti e amministrazioni coinvolte.</p>
+                <p class="top-margin-large">Spazio per enti patrocinanti e amministrazioni del territorio di Castiglion Fiorentino.</p>
             </div>
             <div class="card">
                 <h2>Sponsor</h2>
@@ -18,7 +18,7 @@
             </div>
             <div class="card">
                 <h2>Collaborazioni</h2>
-                <p class="top-margin-large">Spazio per associazioni, volontari e progetti culturali.</p>
+                <p class="top-margin-large">Spazio per associazioni, volontari, presidi territoriali e progetti culturali legati alla Val di Chio.</p>
             </div>
         </section>
     </main>

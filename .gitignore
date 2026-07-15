@@ -17,6 +17,9 @@
 /public/build
 /public/hot
 /public/storage
+/public/images/francigena/
+/public/images/ronda-ghibellina/hero.png
+/public/images/ronda-ghibellina/territorio.jpg
 /storage/*.key
 /storage/pail
 /vendor

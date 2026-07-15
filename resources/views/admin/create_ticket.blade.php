@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crea Biglietto Manuale - Sgranar per Colli</title>
+    <title>Crea Biglietto Manuale - Ronda Ghibellina</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-100 p-6">
@@ -59,10 +59,11 @@
                 <h3 class="font-bold text-lg mb-4 text-blue-600">Opzioni Gara</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                     <select name="route_choice" required class="border p-2 rounded">
-                        <option value="">-- Scelta Percorso --</option>
-                        <option value="Partenza Rosa" {{ old('route_choice') == 'Partenza Rosa' ? 'selected' : '' }}>Partenza Rosa - 09:30</option>
-                        <option value="Partenza Bianca" {{ old('route_choice') == 'Partenza Bianca' ? 'selected' : '' }}>Partenza Bianca - 10:15</option>
-                        <option value="Partenza Gialla" {{ old('route_choice') == 'Partenza Gialla' ? 'selected' : '' }}>Partenza Gialla - 11:00</option>
+                        <option value="">-- Scelta Ronda --</option>
+                        <option value="Ronda Ghibellina PLUS" {{ old('route_choice') == 'Ronda Ghibellina PLUS' ? 'selected' : '' }}>Ronda Ghibellina PLUS - D+ 3700</option>
+                        <option value="Ronda Ghibellina" {{ old('route_choice') == 'Ronda Ghibellina' ? 'selected' : '' }}>Ronda Ghibellina - D+ 2500</option>
+                        <option value="Ronda Assassina" {{ old('route_choice') == 'Ronda Assassina' ? 'selected' : '' }}>Ronda Assassina - D+ 1200</option>
+                        <option value="Ronda Minima" {{ old('route_choice') == 'Ronda Minima' ? 'selected' : '' }}>Ronda Minima - D+ 700</option>
                     </select>
 
                     <select name="tshirt_size" required class="border p-2 rounded">

@@ -27,7 +27,7 @@ class CheckoutController extends Controller
             'tickets.*.first_name' => 'required|string|max:255',
             'tickets.*.last_name' => 'required|string|max:255',
             'tickets.*.codice_fiscale' => 'nullable|string|max:16', 
-            'tickets.*.route_choice' => 'required|in:Partenza Rosa,Partenza Bianca,Partenza Gialla',
+            'tickets.*.route_choice' => 'required|in:Ronda Ghibellina PLUS,Ronda Ghibellina,Ronda Assassina,Ronda Minima',
             'tickets.*.dob' => 'required|date',
             'tickets.*.birth_place' => 'required|string|max:255',
             'tickets.*.residence_address' => 'required|string|max:255',
@@ -76,7 +76,7 @@ class CheckoutController extends Controller
         // 3. Creazione Ordine e Biglietti
         $order = DB::transaction(function () use ($request, $validatedData, $appliedDiscountLabel, $totalAmount, $finalPricePerTicket) {
             $order = Order::create([
-                'group_code' => 'SGR_' . strtoupper(\Illuminate\Support\Str::random(10)),
+                'group_code' => 'RG_' . strtoupper(\Illuminate\Support\Str::random(10)),
                 'total_amount' => $totalAmount,
                 'payment_method' => $validatedData['payment_method'],
                 'is_sports_association' => $request->has('is_sports_association'),
@@ -205,7 +205,7 @@ class CheckoutController extends Controller
             'amount' => (int) round($order->total_amount * 100),
             'currency' => 'eur',
             'payment_method_types' => ['card'],
-            'description' => 'Iscrizione Sgranar per Colli - Ordine ' . $order->group_code,
+            'description' => 'Iscrizione Ronda Ghibellina - Ordine ' . $order->group_code,
             'receipt_email' => $firstTicket?->email,
             'metadata' => [
                 'order_id' => (string) $order->id,
@@ -337,7 +337,7 @@ class CheckoutController extends Controller
         }
 
         $pdf = Pdf::loadView('pdf.ticket', compact('ticket'));
-        $fileName = 'Biglietto_Sgranar_' . str_replace(' ', '_', $ticket->last_name) . '.pdf';
+        $fileName = 'Biglietto_Ronda_Ghibellina_' . str_replace(' ', '_', $ticket->last_name) . '.pdf';
         
         return $pdf->download($fileName);
     }
