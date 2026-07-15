@@ -24,8 +24,16 @@ class SendTicketEmail implements ShouldQueue
 
     public function handle()
     {
-        $thankYouLink = route("checkout.success", [
-            "order_code" => $this->ticket->order->group_code,
+        $apiKey = config('services.brevo.api_key');
+        $senderName = config('services.brevo.sender_name');
+        $senderEmail = config('services.brevo.sender_email');
+
+        if (blank($apiKey) || blank($senderEmail)) {
+            throw new \RuntimeException('Brevo non configurato correttamente.');
+        }
+
+        $thankYouLink = route('checkout.success', [
+            'order_code' => $this->ticket->order->group_code,
         ]);
 
         $htmlContent = "
@@ -42,34 +50,30 @@ class SendTicketEmail implements ShouldQueue
 
         // Chiamata API diretta e leggerissima a Brevo
         $response = Http::withHeaders([
-            "api-key" => env("BREVO_API_KEY"),
-            "Content-Type" => "application/json",
-            "Accept" => "application/json",
-        ])->post("https://api.brevo.com/v3/smtp/email", [
-            "sender" => [
-                "name" => env("BREVO_SENDER_NAME", "Tommaso Giovannoni"),
-                "email" => env(
-                    "BREVO_SENDER_EMAIL",
-                    "info@tommasogiovannoni.com",
-                ),
+            'api-key' => $apiKey,
+            'Content-Type' => 'application/json',
+            'Accept' => 'application/json',
+        ])->post('https://api.brevo.com/v3/smtp/email', [
+            'sender' => [
+                'name' => $senderName,
+                'email' => $senderEmail,
             ],
-            "to" => [
+            'to' => [
                 [
-                    "email" => $this->ticket->email,
-                    "name" =>
-                        $this->ticket->first_name .
-                        " " .
+                    'email' => $this->ticket->email,
+                    'name' => $this->ticket->first_name.
+                        ' '.
                         $this->ticket->last_name,
                 ],
             ],
-            "subject" => "Iscrizione Confermata - Ronda Ghibellina",
-            "htmlContent" => $htmlContent,
+            'subject' => 'Iscrizione Confermata - Ronda Ghibellina',
+            'htmlContent' => $htmlContent,
         ]);
 
         // Controllo errori
         if ($response->failed()) {
-            Log::error("Errore invio Brevo: " . $response->body());
-            throw new \Exception("Chiamata API Brevo fallita.");
+            Log::error('Errore invio Brevo: '.$response->body());
+            throw new \Exception('Chiamata API Brevo fallita.');
         }
     }
 }
